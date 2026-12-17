@@ -1,7 +1,8 @@
 # One Number Field Makes Every Elliptic Curve and All Symmetric Powers Automorphic
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v201` (December 17, 2026)
+**Release:** `v201` (December 17, 2026)  
+**Zenodo Concept DOI:** [10.5281/zenodo.25318027](https://doi.org/10.5281/zenodo.25318027)
 
 This repository contains the frozen manuscript (`v201`), public LaTeX source, pure-Mathlib Lean 4 formalization companion (`lean/` and `comparator/`), and `TauCeti` deepening companion (`lean_tauceti/`) for *One Number Field Makes Every Elliptic Curve and All Symmetric Powers Automorphic*.
 
