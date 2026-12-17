@@ -1,0 +1,32 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import UniformPotentialModularityTauCeti
+
+-- 1. SU(2) Symmetric-Power Completeness, Weyl Integration & Wiener–Ikehara Sato–Tate (5 theorems)
+#print axioms UniformPotentialModularityTauCeti.su2_character_symPower_real_and_bounded
+#print axioms UniformPotentialModularityTauCeti.su2_symPower_weyl_orthonormality_and_completeness
+#print axioms UniformPotentialModularityTauCeti.su2_equidistribution_of_symPower_moments
+#print axioms UniformPotentialModularityTauCeti.wiener_ikehara_shift_cancel_real
+#print axioms UniformPotentialModularityTauCeti.wiener_ikehara_su2_sato_tate_equidistribution
+
+-- 2. Number-Field Chebotarev Density & Galois-Tower Separation (3 theorems)
+#print axioms UniformPotentialModularityTauCeti.chebotarev_frobenius_positive_density_and_avoid_finite
+#print axioms UniformPotentialModularityTauCeti.chebotarev_split_completely_density_and_avoid_finite
+#print axioms UniformPotentialModularityTauCeti.chebotarev_tower_prescribed_frobenius_over_split_subextension
+
+-- 3. Projective Linearization, Schur Representation Groups & Finite Stem Covers (6 theorems)
+#print axioms UniformPotentialModularityTauCeti.pgl_linearization_via_schur_representation_group
+#print axioms UniformPotentialModularityTauCeti.pgl_simultaneous_linearization_pair_via_stem_cover
+#print axioms UniformPotentialModularityTauCeti.pgl_linearization_via_common_extension
+#print axioms UniformPotentialModularityTauCeti.central_extension_fiber_product_projection
+#print axioms UniformPotentialModularityTauCeti.pgl_lift_scalar_uniqueness
+#print axioms UniformPotentialModularityTauCeti.icosahedral_a5_stem_linearization
+
+-- 4. Integral Brauer Induction & Frattini Lifting (6 theorems)
+#print axioms UniformPotentialModularityTauCeti.brauer_character_induction_elementary_and_solvable
+#print axioms UniformPotentialModularityTauCeti.brauer_virtual_character_elementary_surjective
+#print axioms UniformPotentialModularityTauCeti.brauer_dim_zero_and_triv_minus_reg_induction
+#print axioms UniformPotentialModularityTauCeti.brauer_tensor_and_norm_one_irreducibility
+#print axioms UniformPotentialModularityTauCeti.frattini_pgroup_automorphism_lifting
+#print axioms UniformPotentialModularityTauCeti.frattini_minimal_supplement_solvable_via_tauceti
