@@ -1,48 +1,27 @@
-# One Number Field Makes Every Elliptic Curve and All Symmetric Powers Automorphic
+# One Extension Is All You Need for Non-CM Elliptic Curves over a Fixed Totally Real Field
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v201` (December 17, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25318027](https://doi.org/10.5281/zenodo.25318027)
+**Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+**Version:** v2
+**Permanent record:** https://mathpreprints.org/CPNAK.JQITS
+**Zenodo DOI (v2):** https://doi.org/10.5281/zenodo.25566999
+**Zenodo Concept DOI (all versions):** https://doi.org/10.5281/zenodo.25318027
+**Hexagon preprint:** https://hexagonmath.org/2612.03307
+**Timestamp proofs:** https://github.com/david44hello/paper_uniform-potential-modularity/tree/main/timestamps
 
-This repository contains the frozen manuscript (`v201`), public LaTeX source, pure-Mathlib Lean 4 formalization companion (`lean/` and `comparator/`), and `TauCeti` deepening companion (`lean_tauceti/`) for *One Number Field Makes Every Elliptic Curve and All Symmetric Powers Automorphic*.
+[Read the v2 paper](paper/uniform_potential_modularity_v2.pdf) · [v2 LaTeX source](paper/uniform_potential_modularity_v2.tex)
 
-*(Note: `lean/CLAIM_MAP.tsv` preserves its frozen statement-lock line anchors from the pre-typesetting manuscript draft while all theorem letters, section numbers, and statements match `v201` identically.)*
+## Abstract
 
-## Repository Contents
+For every totally real number field F we construct a single finite totally real extension B/F over which every non-CM elliptic curve defined over F is modular. We can choose B linearly disjoint from the compositum of all solvable extensions of F and all torsion fields of all elliptic curves over F. We construct infinitely many nonnormal extensions E of mixed signature containing B on which every positive symmetric power of every such curve is cuspidal automorphic, with its prescribed parameters at every place. These fields can be chosen simultaneously. Even their infinite compositum preserves the entire joint adelic Galois image of the original curves. In particular no curve acquires a new prime-degree isogeny. For the automorphy theorem alone one can start directly over the rationals for all non-CM elliptic curves over the rationals. Write M for the smallest field containing E obtainable from B by successive cyclic extensions. We prescribe Gal(M/E) as any nontrivial finite solvable group and the restriction map obtained on replacing B by the maximal totally real subfield of E as any quotient of order coprime to six. The normal closures have unbounded Fitting height above their maximal totally real subfields. The permutation character lies outside the complex span of line inductions along cyclic towers. Automorphy persists on every intermediate field between E and M and on further cyclic towers. This gives completed Rankin-Selberg products against cusps of arbitrary rank and joint Sato-Tate for independent pairs in every relative conjugacy class. For all non-CM regular algebraic Hilbert cusp forms simultaneously we obtain the automorphy theorem directly over F with the second quotient trivial.
 
-| Path | Description |
-| --- | --- |
-| `paper/uniform_potential_modularity_v201.pdf` | Frozen `v201` manuscript PDF (138 pages) |
-| `paper/uniform_potential_modularity.tex` | Public LaTeX source for `v201` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`UniformPotentialModularity`, `28` compared declarations: `12` unconditional core engines + `2` consistency witnesses + `14` conditional deductions for Theorems A–N, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `lean_tauceti/` | `TauCeti` (`rev 040e460d`) deepening companion (`UniformPotentialModularityTauCeti`, `20` unconditional declarations covering `SU(2)` symmetric-power Sato–Tate, Chebotarev splitting, projective central covers, and Brauer induction, `0` custom axioms) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+## Lean 4 Verification
 
-## Lean 4 Verification Scope
-
-| Companion / Category | Declarations | Status |
-| --- | ---: | --- |
-| `lean/` — Unconditional Pure-Mathlib Core Engines | 12 | `UNCONDITIONAL-CORE` (`PROVED`, Lean's three standard axioms) |
-| `lean/` — Constructive Consistency Witnesses | 2 | `CONSISTENCY-WITNESS` (`PROVED`, interface satisfiability) |
-| `lean/` — Conditional Main-Theorem Deductions (Theorems A–N) | 14 | `CONDITIONAL-DEDUCTION` (`PROVED GIVEN` explicit typed interfaces) |
-| `lean_tauceti/` — `TauCeti` Deepening Companion | 20 | `PROVED` (Lean's three standard axioms, over `TauCeti` rev `040e460d`) |
-
-Selected algebraic, representation-theoretic, and deductive steps of the proofs are verified in Lean 4 and checked with `lake comparator` using `nanoda 0.4.32`. The fourteen conditional deductions of Theorems A–N use explicit satisfiable interfaces separating cited literature from unformalized automorphic, analytic, and arithmetic-geometric steps. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), [`comparator/README.md`](comparator/README.md), and [`lean_tauceti/README.md`](lean_tauceti/README.md) for verification instructions and theorem-by-theorem mappings.
-
-## How to Verify
-
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && lake build UniformPotentialModularity && lake env lean PrintAxioms.lean)
-(cd lean_tauceti && lake build UniformPotentialModularityTauCeti && lake env lean PrintAxioms.lean)
-```
-
-For the sandboxed comparator check (`nanoda 0.4.32`), see [`comparator/README.md`](comparator/README.md).
+Lean 4 source: https://github.com/david44hello/paper_uniform-potential-modularity/tree/v2/lean (checked with `lake comparator` using `nanoda` 0.4.32). 14 of 28 checked statements are proved unconditionally (12 algebraic and representation-theoretic core engines across Sections 1–15 and 2 interface-consistency witnesses), and 14 (conditional deductions of Theorems A–C, Corollary D, and Theorems E–N) are proved conditionally from explicit interfaces separating external literature and unformalized automorphic, analytic, and arithmetic-geometric steps passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems A–N and Corollary D themselves are not formalized in Lean as stated.
 
 ## License
 
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, `TauCeti` deepening companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, `lean_tauceti/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- **Manuscript and LaTeX source (`paper/`):** All rights reserved.
+- **Lean 4 formalization (`lean/`):** Licensed under the Apache License, Version 2.0 (see `LICENSE`).
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

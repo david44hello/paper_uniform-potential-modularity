@@ -4,10 +4,14 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=1in]{geometry}
 \usepackage{xurl}
+\usepackage{enumitem}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \hypersetup{
-  pdftitle={One Number Field Makes Every Elliptic Curve and All Symmetric Powers Automorphic},
+  pdftitle={One Extension Is All You Need for Non-CM Elliptic Curves over a Fixed Totally Real Field},
   pdfauthor={Dave Goel}
 }
 
@@ -23,19 +27,19 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title[One Number Field Makes Every Elliptic Curve Automorphic]{One Number Field Makes Every Elliptic Curve and All Symmetric Powers Automorphic\texorpdfstring{\textsuperscript{*}}{}}
+\title[One Extension Is All You Need for Non-CM Elliptic Curves]{One Extension Is All You Need for Non-CM Elliptic Curves over a Fixed Totally Real Field}
 \author{Dave Goel}
-\thanks{\textsuperscript{*}The author plans a future revision aimed at improving readability and presentation.}
 \subjclass[2020]{Primary 11F80; Secondary 11F41, 11G05, 11F70, 11R32}
 \keywords{potential modularity, elliptic curves, symmetric power functoriality, mixed signature number fields, Rankin--Selberg L-functions, Sato--Tate equidistribution}
 
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25318028}{December 17, 2026, 06:53 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/CPNAK.JQITS}{mathpreprints.org/CPNAK.JQITS}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -46,9 +50,15 @@ We construct infinitely many nonnormal extensions $E$ of mixed signature contain
 
 Write $M$ for the smallest field containing $E$ obtainable from $B$ by successive cyclic extensions. We prescribe $\operatorname{Gal}(M/E)$ as any nontrivial finite solvable group and the restriction map obtained on replacing $B$ by the maximal totally real subfield of $E$ as any quotient of order coprime to six. The normal closures have unbounded Fitting height above their maximal totally real subfields. The permutation character lies outside the complex span of line inductions along cyclic towers. Automorphy persists on every intermediate field between $E$ and $M$ and on further cyclic towers. This gives completed Rankin--Selberg products against cusps of arbitrary rank and joint Sato--Tate for independent pairs in every relative conjugacy class.
 
-For all non-CM regular algebraic Hilbert cusp forms simultaneously we obtain the automorphy theorem directly over $F$ with the second quotient trivial. Elementary steps of the proofs are verified in Lean.\footnotemark
+For all non-CM regular algebraic Hilbert cusp forms simultaneously we obtain the automorphy theorem directly over $F$ with the second quotient trivial.\footnotemark[2]
 \end{abstract}
-\footnotetext{Selected algebraic, representation-theoretic, and deductive steps of the proofs are verified in Lean 4 from Lean's three standard axioms and checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, covering twelve unconditional pure-Mathlib core engines together with fourteen conditional deductions of Theorems~A--N from explicit interfaces (shown to be satisfiable) separating external literature from unformalized automorphic, analytic, and arithmetic-geometric steps. An accompanying \texttt{lean\_tauceti/} package in the same repository provides twenty additional unconditional proofs (covering $\mathrm{SU}(2)$ symmetric-power Sato--Tate, Chebotarev splitting, projective central covers, and Brauer induction) over TauCeti. Lean source: \url{https://github.com/david44hello/paper_uniform-potential-modularity/tree/v201}}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/CPNAK.JQITS}{mathpreprints.org/CPNAK.JQITS} and \href{https://github.com/david44hello/paper_uniform-potential-modularity/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-17, 06:53 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25318028}{doi:10.5281/zenodo.25318028} (latest \href{https://doi.org/10.5281/zenodo.25318027}{25318027}) \textperiodcentered{} \href{https://github.com/david44hello/paper_uniform-potential-modularity/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://hexagonmath.org/2612.03307}{Hexagon 2612.03307}
+\item \textbf{2026-12-23, 13:20 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25566999}{doi:10.5281/zenodo.25566999} \textperiodcentered{} \href{https://github.com/david44hello/paper_uniform-potential-modularity/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_uniform-potential-modularity/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 14 of 28 checked statements are proved unconditionally (12 algebraic and representation-theoretic core engines across Sections~1--15 and 2 interface-consistency witnesses), and 14 (conditional deductions of Theorems~A--C, Corollary~D, and Theorems~E--N) are proved conditionally from explicit interfaces separating external literature and unformalized automorphic, analytic, and arithmetic-geometric steps passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~A--N and Corollary~D themselves are not formalized in Lean as stated.}
+\setcounter{footnote}{2}
 
 \section{Introduction}
 
@@ -3559,7 +3569,7 @@ This supplies actual high-rank tests and finite actions. It does not assert a ge
 
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{BLGGT}
 
